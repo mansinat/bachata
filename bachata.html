@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10151d">
+<title>Слушай · бачата</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#10151d;color:#f5f7fa;--panel:#1c2532;--line:#394659;--muted:#b7c3d3;--accent:#c7f284}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:#10151d}body.good{background:#166534}body.edge{background:#a36a00}body.bad{background:#9f232d}button,select{font:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:disabled{opacity:.45;cursor:default}main{max-width:610px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));min-height:100svh;display:flex;flex-direction:column;gap:18px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}header b{font-size:16px;letter-spacing:.08em}header span{color:var(--muted);font-size:13px}h1{font-size:clamp(30px,7vw,42px);line-height:1.12;margin:14px 0}h2{font-size:25px;margin:0 0 12px}p{line-height:1.55;margin:10px 0;color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px}.primary,.secondary{border:0;border-radius:16px;padding:17px 20px;font-weight:750;min-height:54px;width:100%}.primary{background:var(--accent);color:#172514}.secondary{background:#2b384b;color:#f5f7fa;border:1px solid #4e5d73}.actions{display:grid;gap:12px;margin-top:18px}.small{font-size:13px}.tag{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.12em}.choice{display:block;margin:18px 0 9px;font-weight:650}select{width:100%;padding:14px;border-radius:12px;border:1px solid #53637a;background:#121b27;color:#fff;font-size:16px;min-height:52px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:#55d88a}.dot.y{background:#ffd05b}.dot.r{background:#ff7380}[hidden]{display:none!important}.stage{flex:1;display:flex;flex-direction:column;gap:12px}.stage p{max-width:42ch}.tap{flex:1;min-height:clamp(240px,43svh,480px);width:100%;border-radius:34px;border:2px solid #64758d;background:#243246;color:#fff;font-weight:850;font-size:clamp(34px,10vw,58px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:inset 0 1px 0 #ffffff16}.good .tap{background:#208046;border-color:#a5efb8}.edge .tap{background:#bc7b00;border-color:#ffe1a2}.bad .tap{background:#bd303b;border-color:#ffb9be}.status{height:34px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:750;letter-spacing:.02em}.stop{align-self:center;width:auto;min-width:150px;padding:12px 20px}.big{font-size:76px;letter-spacing:-.07em;font-weight:850;color:var(--accent);line-height:1.1}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.stat{background:#121b27;border-radius:16px;padding:15px}.stat b{font-size:24px;display:block}.stat span{font-size:13px;color:var(--muted)}details{margin-top:18px;color:var(--muted);line-height:1.55;font-size:14px}summary{cursor:pointer;color:#e3ebf6}details p{font-size:14px}.notice{border-left:3px solid #c7f284;padding-left:13px}.error{color:#ffb9be}.footer{font-size:12px;color:#94a2b5;text-align:center;margin-top:auto;padding-top:12px}button,select{max-width:100%}@media(max-height:700px){main{gap:12px}.tap{min-height:220px}h1{margin:6px 0;font-size:30px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>СЛУШАЙ · БАЧАТА</b><span>95 BPM · офлайн</span></header>
+<section id="home">
+<div class="tag">Тренажёр слуха и движения</div>
+<h1>Найди ритм.<br>Не глазами — на слух.</h1>
+<p>Слушайте музыку и касайтесь большой кнопки. Цвет появляется только после оценки — без отсчёта и визуального метронома.</p>
+<div class="card">
+<label class="choice" for="mode">Ритм касаний</label>
+<select id="mode"><option value="all">Все доли · 1, 2, 3, 4</option><option value="strong">Доли 1 и 3 · через одну</option><option value="steps">Шаги · 1, 2, 3, пауза</option></select>
+<p id="modeHelp" class="small">Одно касание на каждую долю музыки.</p>
+<p class="small">Раунд: 12 тактов, примерно 30 секунд. Музыка начинается с первой доли. Первые восемь долей слышен дополнительный щелчок, затем остаются только инструменты.</p>
+<div class="legend"><span><i class="dot"></i>Точно</span><span><i class="dot y"></i>На границе</span><span><i class="dot r"></i>Мимо / пропуск</span></div>
+<div class="actions"><button class="primary" id="begin">Настроить и начать</button><button class="secondary" id="recal" hidden>Повторить калибровку</button></div>
+<p id="profile" class="small" hidden></p>
+</div>
+<details><summary>Как получить честный результат</summary><p>Лучше использовать динамик телефона или проводные наушники. Задержка Bluetooth может меняться даже в пределах одной сессии. После смены устройства вывода повторите калибровку.</p><p>Браузер сообщает время вывода звука, если умеет. Короткая проба проверяет стабильность касаний и лишь ограниченно уточняет смещение. Она не может физически измерить звук микрофоном и не отличает полностью задержку от привычки опаздывать.</p><p>Пороги подстраиваются по стабильной пробе, но ограничены и не меняются во время игры. Хаотичные касания не превращаются в «100%». Результаты с разными порогами нельзя сравнивать напрямую.</p><p>В режиме шагов на четвёртую долю не нажимайте. Это упражнение на три шага, а не полный рисунок танца: в самой бачате на четвёртый счёт обычно выполняется тап ногой.</p><p>Красный при пропуске появляется с небольшой нерегулярной задержкой: не используйте его как сигнал следующего касания. Никакой обратной связи до оцениваемой доли нет.</p></details>
+</section>
+<section id="intro" hidden class="card">
+<div class="tag">Простая настройка</div><h1>Сначала послушайте.<br>Потом подхватите.</h1>
+<p>Положите палец над кнопкой. Прозвучат четыре пробных щелчка — их просто слушайте. Голос скажет «Теперь»: после него начинайте касаться на каждый щелчок.</p>
+<p>Если голос недоступен, дождитесь первого высокого двойного щелчка: с него начинаются касания. Дальше щелчки снова обычные. Не нужно считать, ловить вспышки или нажимать на скорость.</p>
+<p class="notice">Если подхватить не получится, можно повторить или продолжить с безопасной базовой настройкой. Плохой слух не должен мешать запуску.</p>
+<div class="actions"><button id="calStart" class="primary">Слушать пробу</button><button id="introBack" class="secondary">Назад</button></div>
+</section>
+<section id="stage" class="stage" hidden>
+<div><div class="tag" id="stageTag">Тренировка</div><h2 id="stageTitle">Слушайте и касайтесь</h2><p id="stageHint" class="small"></p></div>
+<div id="feedback" class="status" aria-hidden="true"></div>
+<button id="tap" class="tap" aria-label="Касание в ритм">ТАП</button>
+<button id="stop" class="secondary stop">Остановить</button>
+</section>
+<section id="calResult" class="card" hidden><div class="tag">Настройка</div><h1 id="calTitle"></h1><p id="calText"></p><p id="calDetails" class="small"></p><div class="actions"><button id="acceptCal" class="primary">Начать тренировку</button><button id="retryCal" class="secondary">Послушать пробу ещё раз</button></div></section>
+<section id="result" class="card" hidden>
+<div class="tag">Раунд завершён</div><h1>Ваш результат</h1><div class="big" id="score"></div><p>точных попаданий · зелёная зона</p>
+<div class="stats"><div class="stat"><b id="mean"></b><span>средняя ошибка по модулю</span></div><div class="stat"><b id="direction"></b><span id="bias"></span></div></div>
+<p id="counts"></p><p id="advice" class="notice"></p><p id="resultSetup" class="small"></p>
+<div class="actions"><button id="again" class="primary">Ещё 30 секунд</button><button id="resultHome" class="secondary">Режим и настройка</button></div>
+</section>
+<p id="message" class="small error" role="alert" hidden></p>
+<div class="footer" id="footer">Один файл · без загрузок музыки · звук создаётся в браузере</div>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const BPM=95, BEAT=60/BPM, BARS=12, NBEATS=BARS*4;
+const panes=['home','intro','stage','calResult','result'];
+let ctx, master, noiseBuffer, sources=[], timer=null, flashTimer=null, delayed=[], state='idle', token=0;
+let events=[], errors=[], calTaps=[], calBeats=[], calStart=0, endTime=0, musicStart=0;
+let extra=0, profile=null, candidate=null, wake=null, lastTap=-Infinity, keyDown=false;
+let timestampSupport=false, calibrationOnset=0, voice=null;
+function show(id){panes.forEach(p=>$(p).hidden=p!==id);$('footer').hidden=id==='stage';}
+function message(text=''){$('message').textContent=text;$('message').hidden=!text;}
+function median(a){if(!a.length)return 0;const x=[...a].sort((a,b)=>a-b),m=x.length>>1;return x.length%2?x[m]:(x[m-1]+x[m])/2;}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function avg(a){return a.length?a.reduce((s,x)=>s+x,0)/a.length:0;}
+function defaults(){return {offset:0,green:.090,yellow:.155,quality:'Базовая настройка',spread:null};}
+async function audio(){
+ if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Этот браузер не поддерживает Web Audio. Попробуйте современный Safari, Chrome или Firefox.');
+ ctx=new AC({latencyHint:'interactive'});master=ctx.createGain();master.gain.value=.52;
+ const compressor=ctx.createDynamicsCompressor();compressor.threshold.value=-15;compressor.knee.value=12;compressor.ratio.value=5;master.connect(compressor);compressor.connect(ctx.destination);
+ noiseBuffer=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+ ctx.onstatechange=()=>{if(['game','cal'].includes(state)&&ctx.state!=='running')interrupt('Звук был прерван. Раунд остановлен без результата. Вернитесь в приложение и начните снова.');};
+ }
+ await ctx.resume();if(ctx.state!=='running')throw Error('Не удалось включить звук. Разрешите воспроизведение и повторите.');
+ timestampSupport=false;
+ if(ctx.getOutputTimestamp){const t=ctx.getOutputTimestamp();timestampSupport=!!(t&&t.performanceTime>0&&t.contextTime>0);}
+}
+// Estimate the context time currently reaching the output device, not rendering ahead.
+function heardAt(perf=performance.now()){
+ if(ctx.getOutputTimestamp){const t=ctx.getOutputTimestamp();if(t&&t.performanceTime>0&&t.contextTime>0){timestampSupport=true;return t.contextTime+(perf-t.performanceTime)/1000;}}
+ const latency=(ctx.baseLatency||0)+(ctx.outputLatency||0);return ctx.currentTime-latency+(perf-performance.now())/1000;
+}
+function inputTime(e){const n=performance.now();const p=e&&Number.isFinite(e.timeStamp)&&Math.abs(e.timeStamp-n)<1000?e.timeStamp:n;return heardAt(p);}
+function track(node){sources.push(node);return node;}
+function tone(time,freq,duration,vol,type='sine',endFreq=null){
+ const o=track(ctx.createOscillator()),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,time);if(endFreq)o.frequency.exponentialRampToValueAtTime(endFreq,time+duration);
+ g.gain.setValueAtTime(.0001,time);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),time+.004);g.gain.exponentialRampToValueAtTime(.0001,time+duration);o.connect(g);g.connect(master);o.start(time);o.stop(time+duration+.02);
+}
+function noise(time,duration,vol,frequency,q=.6){
+ const s=track(ctx.createBufferSource()),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noiseBuffer;f.type='bandpass';f.frequency.value=frequency;f.Q.value=q;
+ g.gain.setValueAtTime(.0001,time);g.gain.exponentialRampToValueAtTime(vol,time+.003);g.gain.exponentialRampToValueAtTime(.0001,time+duration);s.connect(f);f.connect(g);g.connect(master);s.start(time);s.stop(time+duration+.02);
+}
+function click(t,accent=false){tone(t,accent?1550:1050,.065,.35);noise(t,.025,.13,4500);}
+function bongo(t,low=false,vol=.28){tone(t,low?255:480,.12,vol,'sine',low?135:270);noise(t,.028,vol*.22,2300);}
+function guitar(t,freq,vol=.12){tone(t,freq,.26,vol,'triangle');tone(t+.003,freq*2,.15,vol*.25,'sine');}
+function music(t){
+ const chords=[[220,261.626,329.628],[174.614,220,261.626],[261.626,329.628,391.995],[195.998,246.942,293.665]];
+ const roots=[55,43.654,65.406,48.999];
+ for(let bar=0;bar<BARS;bar++){
+ const chord=chords[bar%4],root=roots[bar%4],base=t+bar*BEAT*4;
+ for(let b=0;b<4;b++){
+ const bt=base+b*BEAT; bongo(bt,b===3,b===0?.40:.29);noise(bt,.045,.095,6800);
+ noise(bt+BEAT*.25,.033,.043,7600);noise(bt+BEAT*.50,.047,.11,6100);noise(bt+BEAT*.75,.030,.04,7900);
+ if(b!==2)bongo(bt+BEAT*.5,false,.13);
+ tone(bt,root*(b===2?1.5:1),BEAT*.66,.29,'sine');tone(bt,root*2,.16,.035,'triangle');
+ [0,.5].forEach((pos,j)=>chord.forEach((f,k)=>guitar(bt+BEAT*pos+k*.011,f*(j?2:1),j?.052:.07)));
+ if(bar<2)click(bt,b===0);
+ }
+ // Requinto-style short, syncopated response above a four-chord loop.
+ const notes=bar%2?[2,1,0,1]:[0,1,2,1];
+ [.5,1.75,2.5,3.5].forEach((b,j)=>guitar(base+b*BEAT,chord[notes[j]]*2,.14));
+ }
+}
+async function lock(){try{if(navigator.wakeLock)wake=await navigator.wakeLock.request('screen');}catch(e){}}
+function clean(){
+ clearInterval(timer);timer=null;clearTimeout(flashTimer);delayed.forEach(clearTimeout);delayed=[];
+ sources.forEach(n=>{try{n.stop();n.disconnect();}catch(e){}});sources=[];
+ document.body.className='';$('feedback').textContent='';
+ if(window.speechSynthesis)window.speechSynthesis.cancel();voice=null;
+ if(wake){wake.release().catch(()=>{});wake=null;}
+ keyDown=false;
+}
+function interrupt(text){token++;state='idle';clean();show('home');message(text);}
+function flash(kind,text){clearTimeout(flashTimer);document.body.className=kind;$('feedback').textContent=text;flashTimer=setTimeout(()=>{document.body.className='';$('feedback').textContent='';},260);}
+function modeText(){const m=$('mode').value;return m==='all'?'Касайтесь на каждую долю: 1, 2, 3, 4.':m==='strong'?'Касайтесь на 1 и 3. Между ними — одна доля без касания.':'Касайтесь на 1, 2, 3. Четвёртую долю пропускайте.';}
+function speakLater(id){
+ // Speech is optional and always ends before the first scored calibration click.
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+ const wait=Math.max(0,(calibrationOnset-BEAT*.85-heardAt())*1000);
+ delayed.push(setTimeout(()=>{if(token!==id||state!=='cal')return;try{voice=new SpeechSynthesisUtterance('Теперь');voice.lang='ru-RU';voice.rate=1.3;window.speechSynthesis.speak(voice);}catch(e){}},wait));
+ delayed.push(setTimeout(()=>{if(token===id&&state==='cal'&&window.speechSynthesis)window.speechSynthesis.cancel();},Math.max(0,(calibrationOnset-.08-heardAt())*1000)));
+}
+async function startCalibration(){
+ const id=++token;clean();message();state='preparing';$('calStart').disabled=true;
+ try{await audio();if(id!==token)return;state='cal';show('stage');$('stageTag').textContent='Проба · без оценки';$('stageTitle').textContent='Подхватите щелчки';$('stageHint').textContent='Четыре щелчка слушайте. С высокого двойного — касайтесь на каждый звук. Цвет здесь не оценивается.';$('tap').textContent='ТАП';
+ calTaps=[];calBeats=[];lastTap=-Infinity;calStart=ctx.currentTime+1.0;calibrationOnset=calStart+4*BEAT;
+ for(let i=0;i<20;i++){const t=calStart+i*BEAT;click(t,i===4);if(i===4)tone(t+.08,1550,.045,.25);if(i>=4)calBeats.push(t);}
+ endTime=calStart+20*BEAT+.2;speakLater(id);lock();
+ timer=setInterval(()=>{if(state==='cal'&&heardAt()>endTime)finishCalibration();},35);
+ }catch(e){interrupt(e.message||'Не удалось включить звук.');}finally{$('calStart').disabled=false;}
+}
+function analyseCalibration(taps,beats){
+ const map=new Map();for(const t of taps){const i=Math.round((t-beats[0])/BEAT);if(i>=0&&i<beats.length&&Math.abs(t-beats[i])<BEAT*.43){const d=t-beats[i];if(!map.has(i)||Math.abs(d)<Math.abs(map.get(i)))map.set(i,d);}}
+ const ds=[...map.values()],med=median(ds),mad=median(ds.map(d=>Math.abs(d-med))),count=ds.length;
+ const ordered=[...map.entries()].sort((a,b)=>a[0]-b[0]);let changes=[];for(let i=1;i<ordered.length;i++)if(ordered[i][0]-ordered[i-1][0]===1)changes.push(Math.abs(ordered[i][1]-ordered[i-1][1]));
+ const stable=count>=10&&taps.length<=23&&mad<=.055&&Math.abs(med)<=.15&&changes.length>=6&&median(changes)<.09;
+ if(!stable)return {ok:false,count,profile:defaults()};
+ // Bounded residual adjustment: never erase an arbitrary offbeat or enlarge to half a beat.
+ return {ok:true,count,med,mad,profile:{offset:clamp(med,-.060,.060),green:clamp(.060+mad*.65,.070,.095),yellow:clamp(.120+mad*.8,.130,.160),quality:'Проверено по пробе',spread:mad}};
+}
+function finishCalibration(){
+ const outcome=analyseCalibration(calTaps,calBeats);state='idle';clean();candidate=outcome.profile;show('calResult');
+ $('calTitle').textContent=outcome.ok?'Пульс удалось подхватить':'Пока без точной подстройки';
+ $('calText').textContent=outcome.ok?'Касания достаточно стабильны. Можно начинать. Подстройка ограничена: приложение не принимает произвольное смещение за правильную долю.':'Для надёжной подстройки не хватило ровных касаний. Это не оценка вашего слуха. Повторите пробу или начните с базовыми, более мягкими порогами — без поправки по касаниям.';
+ $('calDetails').textContent=outcome.ok?'Учтено касаний: '+outcome.count+' из 16. Разброс: '+Math.round(outcome.mad*1000)+' мс. '+settingsText(candidate):'Базовый режим: '+settingsText(candidate);
+ $('acceptCal').textContent=outcome.ok?'Начать тренировку':'Начать с базовой настройкой';
+}
+function settingsText(p){return 'Зелёный: ±'+Math.round(p.green*1000)+' мс; жёлтый: до ±'+Math.round(p.yellow*1000)+' мс. Поправка: '+(p.offset>=0?'+':'')+Math.round(p.offset*1000)+' мс.';}
+function applyProfile(){profile=candidate||defaults();$('begin').textContent='Начать 30 секунд';$('recal').hidden=false;$('profile').hidden=false;$('profile').textContent=profile.quality+'. '+settingsText(profile);}
+function isTarget(i,m){return m==='all'||(m==='strong'?i%4===0||i%4===2:i%4!==3);}
+async function startGame(){
+ const id=++token;clean();message();state='preparing';$('begin').disabled=true;$('again').disabled=true;$('acceptCal').disabled=true;
+ try{await audio();if(id!==token)return;profile=profile||defaults();state='game';show('stage');$('stageTag').textContent='Тренировка · только на слух';$('stageTitle').textContent='Слушайте музыку';$('stageHint').textContent=modeText();$('tap').textContent='ТАП';events=[];errors=[];extra=0;lastTap=-Infinity;
+ musicStart=ctx.currentTime+1.15;endTime=musicStart+NBEATS*BEAT;const m=$('mode').value;
+ for(let i=0;i<NBEATS;i++)if(isTarget(i,m))events.push({time:musicStart+i*BEAT,index:i,result:null,error:null});
+ music(musicStart);lock();timer=setInterval(tick,20);
+ }catch(e){interrupt(e.message||'Не удалось начать музыку.');}finally{$('begin').disabled=false;$('again').disabled=false;$('acceptCal').disabled=false;}
+}
+function recordMisses(now){
+ for(const e of events)if(e.result===null&&now>e.time+profile.yellow){e.result='miss';
+ // Irregular post-deadline response avoids a regular visual click track.
+ const id=token;delayed.push(setTimeout(()=>{if(state==='game'&&token===id)flash('bad','Пропуск');},100+Math.random()*150));}
+}
+function judge(time,list,p){
+ let best=null,dist=Infinity;for(const e of list){if(e.result!==null)continue;const d=time-e.time;if(Math.abs(d)<dist){best=e;dist=Math.abs(d);}}
+ if(!best||dist>BEAT*.43)return {kind:'extra',error:null};
+ const error=time-best.time;best.error=error;best.result=Math.abs(error)<=p.green?'good':Math.abs(error)<=p.yellow?'edge':'bad';return {kind:best.result,error};
+}
+function tap(e){
+ if(!ctx||!['cal','game'].includes(state))return;const now=inputTime(e);
+ if(now-lastTap<.065)return;lastTap=now;
+ if(state==='cal'){if(now>=calibrationOnset-BEAT*.4&&now<=calBeats[15]+BEAT*.4)calTaps.push(now);return;}
+ if(now<musicStart-profile.yellow||now>endTime)return;
+ const adjusted=now-profile.offset;recordMisses(adjusted);const out=judge(adjusted,events,profile);
+ if(out.kind==='extra'){extra++;flash('bad','Лишнее касание');}else{errors.push(out.error);flash(out.kind,out.kind==='good'?'Точно':out.kind==='edge'?'На границе':'Мимо');}
+}
+function tick(){if(state!=='game')return;const now=heardAt();recordMisses(now-profile.offset);if(now>endTime+BEAT*.5)finishGame();}
+function calculate(list,additional){const c={good:0,edge:0,bad:0,miss:0};list.forEach(e=>{if(e.result===null)c.miss++;else c[e.result]++;});return {c,total:list.length+additional,percent:Math.round(100*c.good/Math.max(1,list.length+additional))};}
+function finishGame(){
+ const summary=calculate(events,extra),c=summary.c;state='idle';clean();show('result');$('score').textContent=summary.percent+'%';
+ const signed=avg(errors),mae=avg(errors.map(Math.abs));$('mean').textContent=errors.length?Math.round(mae*1000)+' мс':'—';
+ $('direction').textContent=!errors.length?'Нет касаний':Math.abs(signed)<.025?'Ровно':signed>0?'Позже':'Раньше';
+ $('bias').textContent=errors.length?'среднее смещение '+(signed>=0?'+':'')+Math.round(signed*1000)+' мс':'смещение не вычислено';
+ $('counts').textContent='Ожидалось касаний: '+events.length+'. Точно: '+c.good+'; на границе: '+c.edge+'; мимо: '+c.bad+'; пропущено: '+c.miss+'; лишних: '+extra+'.';
+ $('advice').textContent=!errors.length?'Начните с режима «Все доли» и просто подхватите слышимый пульс.':summary.percent<40?'Попробуйте все доли: так легче не терять пульс. Если ощущаете явный сдвиг звука, повторите пробу без Bluetooth.':Math.abs(signed)<.025?'В среднем вы держите пульс. Старайтесь сохранять одинаковое расстояние между касаниями.':signed>0?'Есть тенденция опаздывать. Попробуйте двигаться вместе с пульсом, а не реагировать на уже услышанный удар.':'Есть тенденция спешить. Расслабьте руку и не ускоряйте движение между долями.';
+ $('resultSetup').textContent=settingsText(profile)+' Процент = точные / (ожидаемые + лишние). Жёлтые не считаются точными. Ошибка и направление — только по сопоставленным касаниям, после поправки. '+(timestampSupport?'Использовалась временная метка аудиовыхода.':'Время вывода звука оценено приблизительно средствами браузера.');
+}
+$('tap').addEventListener('pointerdown',e=>{if(e.isPrimary===false||e.button>0)return;e.preventDefault();tap(e);});
+$('tap').addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(['Space','Enter'].includes(e.code)&&['game','cal'].includes(state)){e.preventDefault();if(!e.repeat&&!keyDown){keyDown=true;tap(e);}}});
+document.addEventListener('keyup',e=>{if(['Space','Enter'].includes(e.code))keyDown=false;});
+$('begin').onclick=()=>profile?startGame():show('intro');$('recal').onclick=()=>show('intro');$('calStart').onclick=startCalibration;$('introBack').onclick=()=>show('home');$('retryCal').onclick=startCalibration;
+$('acceptCal').onclick=()=>{applyProfile();startGame();};$('again').onclick=startGame;$('resultHome').onclick=()=>show('home');
+$('stop').onclick=()=>interrupt('Остановлено. Незавершённый раунд не оценивается.');$('mode').onchange=()=>{$('modeHelp').textContent=modeText();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&['game','cal','preparing'].includes(state))interrupt('Приложение было свёрнуто. Для честной оценки начните раунд заново.');});
+window.addEventListener('pagehide',()=>{token++;state='idle';clean();});
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
